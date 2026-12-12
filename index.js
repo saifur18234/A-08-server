@@ -49,6 +49,32 @@ app.get("/product/:id", async (req, res) => {
   res.send(result);
 });
 
+app.patch("/product/:id", async (req, res) => {
+  const id = req.params.id;
+
+  const updatedProduct = req.body;
+
+  const filter = { _id: new ObjectId(id) };
+
+  const updateDoc = {
+    $set: updatedProduct,
+  };
+
+  const result = await productCollection.updateOne(filter, updateDoc);
+
+  res.send(result);
+});
+
+app.delete("/product/:id", async (req, res) => {
+  const id = req.params.id;
+
+  const query = { _id: new ObjectId(id) };
+
+  const result = await productCollection.deleteOne(query);
+
+  res.send(result);
+});
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });
